@@ -91,14 +91,14 @@ final class FLT_Plugin
             self::POST_TYPE,
             array(
                 'labels' => array(
-                    'name' => 'Solicitacoes de Linha',
-                    'singular_name' => 'Solicitacao de Linha',
-                    'menu_name' => 'Linhas Telefonicas',
-                    'add_new_item' => 'Nova Solicitacao',
-                    'edit_item' => 'Editar Solicitacao',
-                    'new_item' => 'Nova Solicitacao',
-                    'view_item' => 'Ver Solicitacao',
-                    'search_items' => 'Buscar Solicitacoes',
+                    'name' => 'Solicitações de Linha',
+                    'singular_name' => 'Solicitação de Linha',
+                    'menu_name' => 'Linhas Telefônicas',
+                    'add_new_item' => 'Nova Solicitação',
+                    'edit_item' => 'Editar Solicitação',
+                    'new_item' => 'Nova Solicitação',
+                    'view_item' => 'Ver Solicitação',
+                    'search_items' => 'Buscar Solicitações',
                 ),
                 'public' => false,
                 'show_ui' => true,
@@ -199,8 +199,8 @@ final class FLT_Plugin
                         <?php echo $this->get_icon('phone'); ?>
                     </div>
                     <div class="flt-hero__copy">
-                        <h2>Cadastro / Atualizacao de Linha Telefonica</h2>
-                        <p>Preencha os dados abaixo para cadastrar ou atualizar sua linha telefonica.</p>
+                        <h2>Cadastro / Atualização de Linha Telefônica</h2>
+                        <p>Preencha os dados abaixo para cadastrar ou atualizar sua linha telefônica.</p>
                     </div>
                     <div class="flt-hero__graphic" aria-hidden="true">
                         <?php echo $this->get_icon('waves'); ?>
@@ -228,8 +228,8 @@ final class FLT_Plugin
 
                         <div class="flt-grid flt-grid--three">
                             <?php echo $this->render_input('nome_completo', 'Nome completo', 'text', 'Seu nome completo', true, $form_data); ?>
-                            <?php echo $this->render_input('cargo', 'Cargo', 'text', 'Ex.: Tecnico em Informatica', true, $form_data); ?>
-                            <?php echo $this->render_input('matricula', 'Matricula', 'text', 'Digite sua matricula', true, $form_data); ?>
+                            <?php echo $this->render_input('cargo', 'Cargo', 'text', 'Ex.: Técnico em Informática', true, $form_data); ?>
+                            <?php echo $this->render_input('matricula', 'Matrícula', 'text', 'Digite sua matrícula', true, $form_data); ?>
                             <?php echo $this->render_input('cpf', 'CPF', 'text', '000.000.000-00', true, $form_data, 'flt-mask-cpf'); ?>
                             <div class="flt-field">
                                 <label for="flt_secretaria">Secretaria <span>*</span></label>
@@ -257,13 +257,13 @@ final class FLT_Plugin
 
                         <div class="flt-grid flt-grid--two">
                             <div class="flt-field">
-                                <label for="flt_numero_linha">Numero da linha <span>*</span></label>
+                                <label for="flt_numero_linha">Número da linha <span>*</span></label>
                                 <input class="flt-mask-phone" type="text" id="flt_numero_linha" name="numero_linha" placeholder="(00) 00000-0000" required value="<?php echo esc_attr($form_data['numero_linha']); ?>">
-                                <small>Informe o numero da linha com DDD.</small>
+                                <small>Informe o número da linha com DDD.</small>
                             </div>
 
                             <div class="flt-field">
-                                <label>Tipo de solicitacao <span>*</span></label>
+                                <label>Tipo de solicitação <span>*</span></label>
                                 <div class="flt-radio-list">
                                     <?php foreach ($this->get_request_types() as $type => $config) : ?>
                                         <label class="flt-radio-card flt-radio-card--<?php echo esc_attr($type); ?>">
@@ -282,16 +282,16 @@ final class FLT_Plugin
                         <div class="flt-dynamic-fields">
                             <div class="flt-dynamic flt-dynamic--atualizar" hidden>
                                 <div class="flt-field">
-                                    <label for="flt_update_details">Informacoes a serem atualizadas <span>*</span></label>
+                                    <label for="flt_update_details">Informações a serem atualizadas <span>*</span></label>
                                     <textarea id="flt_update_details" name="update_details" rows="4" placeholder="Descreva o que precisa ser atualizado"><?php echo esc_textarea($form_data['update_details']); ?></textarea>
                                 </div>
                             </div>
 
                             <div class="flt-dynamic flt-dynamic--transferir" hidden>
                                 <div class="flt-grid flt-grid--three">
-                                    <?php echo $this->render_input('novo_nome', 'Novo responsavel', 'text', 'Nome completo do novo responsavel', false, $form_data); ?>
-                                    <?php echo $this->render_input('novo_cargo', 'Cargo', 'text', 'Cargo do novo responsavel', false, $form_data); ?>
-                                    <?php echo $this->render_input('novo_matricula', 'Matricula', 'text', 'Matricula do novo responsavel', false, $form_data); ?>
+                                    <?php echo $this->render_input('novo_nome', 'Novo responsável', 'text', 'Nome completo do novo responsável', false, $form_data); ?>
+                                    <?php echo $this->render_input('novo_cargo', 'Cargo', 'text', 'Cargo do novo responsável', false, $form_data); ?>
+                                    <?php echo $this->render_input('novo_matricula', 'Matrícula', 'text', 'Matrícula do novo responsável', false, $form_data); ?>
                                     <?php echo $this->render_input('novo_cpf', 'CPF', 'text', '000.000.000-00', false, $form_data, 'flt-mask-cpf'); ?>
                                     <div class="flt-field">
                                         <label for="flt_nova_secretaria">Nova secretaria <span>*</span></label>
@@ -321,13 +321,13 @@ final class FLT_Plugin
                         <div class="flt-section__heading">
                             <span class="flt-section__icon"><?php echo $this->get_icon('attachment'); ?></span>
                             <div class="flt-section__title">
-                                <h3>3. Documento Comprobatorio</h3>
+                                <h3>3. Documento Comprobatório</h3>
                                 <span></span>
                             </div>
                         </div>
 
                         <div class="flt-field flt-field--center">
-                            <label for="flt_documento">Anexe a copia de um documento <span>*</span></label>
+                            <label for="flt_documento">Anexe a cópia de um documento <span>*</span></label>
                             <label class="flt-upload" for="flt_documento">
                                 <input type="file" id="flt_documento" name="documento" accept=".pdf,.jpg,.jpeg,.png" required>
                                 <div class="flt-upload__inner">
@@ -335,12 +335,12 @@ final class FLT_Plugin
                                     <div class="flt-upload__copy">
                                         <strong>Clique para anexar ou arraste o arquivo aqui</strong>
                                         <span>Formatos aceitos: PDF, JPG, JPEG, PNG</span>
-                                        <span>Tamanho maximo: 10MB</span>
+                                        <span>Tamanho máximo: 10MB</span>
                                     </div>
                                 </div>
                                 <div class="flt-upload__file" hidden></div>
                             </label>
-                            <small>Exemplos de documentos aceitos: documento de identificacao, comprovante de residencia ou termo de autorizacao.</small>
+                            <small>Exemplos de documentos aceitos: documento de identificação, comprovante de residência ou termo de autorização.</small>
                         </div>
                     </section>
 
@@ -348,12 +348,12 @@ final class FLT_Plugin
                         <div class="flt-note__copy">
                             <div class="flt-note__title">
                                 <span><?php echo $this->get_icon('info'); ?></span>
-                                <strong>Observacoes importantes</strong>
+                                <strong>Observações importantes</strong>
                             </div>
                             <ul>
-                                <li>As informacoes preenchidas serao analisadas pelo setor responsavel.</li>
-                                <li>O acompanhamento da solicitacao pode ser feito na area "Minhas Solicitacoes".</li>
-                                <li>Em caso de duvidas, entre em contato com o suporte da sua secretaria.</li>
+                                <li>As informações preenchidas serão analisadas pelo setor responsável.</li>
+                                <li>O acompanhamento da solicitação pode ser feito na área "Minhas Solicitações".</li>
+                                <li>Em caso de dúvidas, entre em contato com o suporte da sua secretaria.</li>
                             </ul>
                         </div>
                         <div class="flt-note__graphic" aria-hidden="true">
@@ -364,7 +364,7 @@ final class FLT_Plugin
                     <div class="flt-actions">
                         <button type="reset" class="flt-button flt-button--ghost">Cancelar</button>
                         <button type="submit" class="flt-button flt-button--primary">
-                            Enviar solicitacao
+                            Enviar solicitação
                             <span><?php echo $this->get_icon('send'); ?></span>
                         </button>
                     </div>
