@@ -55,18 +55,35 @@ final class FLT_Plugin
         if (! get_option(self::OPTION_SECRETARIAS)) {
             add_option(
                 self::OPTION_SECRETARIAS,
-                array(
-                    'Administracao',
-                    'Educacao',
-                    'Saude',
-                    'Tecnologia da Informacao',
-                    'Recursos Humanos',
-                )
+                $this->get_default_secretarias()
             );
         }
 
         flush_rewrite_rules();
     }
+
+    public function get_default_secretarias()
+    {
+        return array(
+            'Secretaria de Administração e Recursos Humanos',
+            'Secretaria de Agricultura e Pecuária',
+            'Secretaria de Comunicação e Relações Institucionais',
+            'Secretaria de Controle Interno',
+            'Secretaria de Desenvolvimento Econômico',
+            'Secretaria de Desenvolvimento Social',
+            'Secretaria de Educação',
+            'Secretaria de Esportes',
+            'Secretaria de Finanças',
+            'Secretaria de Governo',
+            'Secretaria de Lazer, Turismo e Cultura',
+            'Secretaria de Meio Ambiente e Defesa Animal',
+            'Secretaria de Obras e Serviços Públicos',
+            'Secretaria de Planejamento e Desenvolvimento Urbano',
+            'Secretaria de Saúde',
+            'Secretaria de Segurança Pública e Mobilidade Urbana',
+        );
+    }
+
 
     public function register_post_type()
     {
@@ -121,6 +138,13 @@ final class FLT_Plugin
     public function register_assets()
     {
         wp_register_style(
+            'flt-google-fonts',
+            'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap',
+            array(),
+            null
+        );
+
+        wp_register_style(
             'flt-font-awesome',
             'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css',
             array(),
@@ -130,7 +154,7 @@ final class FLT_Plugin
         wp_register_style(
             'flt-frontend',
             FLT_PLUGIN_URL . 'assets/css/frontend.css',
-            array(),
+            array('flt-google-fonts', 'flt-font-awesome'),
             FLT_PLUGIN_VERSION
         );
 
@@ -145,6 +169,7 @@ final class FLT_Plugin
 
     public function render_shortcode()
     {
+        wp_enqueue_style('flt-google-fonts');
         wp_enqueue_style('flt-font-awesome');
         wp_enqueue_style('flt-frontend');
         wp_enqueue_script('flt-frontend');
@@ -240,10 +265,10 @@ final class FLT_Plugin
                                 <label>Tipo de solicitacao <span>*</span></label>
                                 <div class="flt-radio-list">
                                     <?php foreach ($this->get_request_types() as $type => $config) : ?>
-                                        <label class="flt-radio-card">
+                                        <label class="flt-radio-card flt-radio-card--<?php echo esc_attr($type); ?>">
                                             <input type="radio" name="tipo_solicitacao" value="<?php echo esc_attr($type); ?>" <?php checked($form_data['tipo_solicitacao'], $type); ?> required>
                                             <span class="flt-radio-card__icon flt-radio-card__icon--<?php echo esc_attr($type); ?>">
-                                                <i class="fas <?php echo esc_attr($config['icon']); ?>" aria-hidden="true"></i>
+                                                <i class="fa-solid <?php echo esc_attr($config['icon']); ?>" aria-hidden="true"></i>
                                             </span>
                                             <span class="flt-radio-card__text"><?php echo esc_html($config['label']); ?></span>
                                             <span class="flt-radio-card__control" aria-hidden="true"></span>
@@ -299,7 +324,7 @@ final class FLT_Plugin
                             </div>
                         </div>
 
-                        <div class="flt-field">
+                        <div class="flt-field flt-field--center">
                             <label for="flt_documento">Anexe a copia de um documento <span>*</span></label>
                             <label class="flt-upload" for="flt_documento">
                                 <input type="file" id="flt_documento" name="documento" accept=".pdf,.jpg,.jpeg,.png" required>
@@ -635,10 +660,11 @@ final class FLT_Plugin
             array(
                 'type' => 'array',
                 'sanitize_callback' => array($this, 'sanitize_secretarias_option'),
-                'default' => array(),
+                'default' => $this->get_default_secretarias(),
             )
         );
     }
+
 
     public function sanitize_secretarias_option($value)
     {
@@ -895,14 +921,22 @@ final class FLT_Plugin
 
     private function get_secretarias()
     {
-        $secretarias = get_option(self::OPTION_SECRETARIAS, array());
+        $secretarias = get_option(self::OPTION_SECRETARIAS);
 
-        if (! is_array($secretarias) || ! $secretarias) {
-            return array();
+        if (! is_array($secretarias) || empty($secretarias)) {
+            return $this->get_default_secretarias();
+        }
+
+        // Se ainda estiver com a lista antiga inicial de 5 itens sem prefixo 'Secretaria de', atualiza automaticamente
+        if (count($secretarias) === 5 && in_array('Tecnologia da Informacao', $secretarias, true)) {
+            $default = $this->get_default_secretarias();
+            update_option(self::OPTION_SECRETARIAS, $default);
+            return $default;
         }
 
         return $secretarias;
     }
+
 
     private function get_detail_rows($data)
     {
@@ -992,17 +1026,18 @@ final class FLT_Plugin
     private function get_icon($icon)
     {
         $icons = array(
-            'phone' => '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.5 8C18 8 16 10 16 12.5C16 36.5 35.5 56 59.5 56C62 56 64 54 64 51.5V42.8C64 40.7 62.5 38.9 60.4 38.5L46.4 35.6C44.6 35.2 42.7 35.8 41.5 37L35.9 42.6C28.8 39 23 33.2 19.4 26.1L25 20.5C26.2 19.3 26.8 17.4 26.4 15.6L23.5 1.6C23.1 -0.5 21.3 -2 19.2 -2H10.5" transform="translate(0 8)" fill="currentColor"/></svg>',
-            'waves' => '<svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M52 22C70 16 76 27 86 44C91 53 90 60 80 66L65 75C58 79 56 88 61 94L116 148C123 156 136 157 144 151L170 132C179 125 192 126 200 134L212 146" stroke="currentColor" stroke-width="18" stroke-linecap="round" opacity=".18"/><path d="M151 21C173 28 189 46 194 69" stroke="currentColor" stroke-width="10" stroke-linecap="round" opacity=".28"/><path d="M173 9C199 19 218 40 223 66" stroke="currentColor" stroke-width="10" stroke-linecap="round" opacity=".18"/></svg>',
-            'user' => '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="21" r="11" fill="currentColor"/><path d="M12 52C12 41.5066 20.5066 33 31 33H33C43.4934 33 52 41.5066 52 52V56H12V52Z" fill="currentColor"/></svg>',
-            'mobile' => '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="6" width="28" height="52" rx="5" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="47" r="3" fill="currentColor"/></svg>',
-            'attachment' => '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M39 20L24 35C21.2386 37.7614 21.2386 42.2386 24 45C26.7614 47.7614 31.2386 47.7614 34 45L52 27C56.4183 22.5817 56.4183 15.4183 52 11C47.5817 6.58172 40.4183 6.58172 36 11L16 31C9.37258 37.6274 9.37258 48.3726 16 55C22.6274 61.6274 33.3726 61.6274 40 55L56 39" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-            'upload' => '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 50C9.8203 50 4 44.1797 4 37C4 30.7518 8.41018 25.5335 14.2811 24.2831C16.8725 15.5307 24.9621 9 34.5 9C44.4086 9 52.7588 16.0478 55.1854 25.3267C60.2761 27.0959 64 31.9278 64 37.6296C64 44.8328 58.1816 50.6667 50.9984 50.6667H39.5V34H46L32 19L18 34H24.5V50H17Z" fill="currentColor"/></svg>',
-            'info' => '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="currentColor"/><rect x="29" y="27" width="6" height="20" rx="3" fill="white"/><circle cx="32" cy="18" r="4" fill="white"/></svg>',
-            'support' => '<svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="48" y="10" width="84" height="120" rx="10" stroke="currentColor" stroke-width="8"/><rect x="67" y="28" width="46" height="68" rx="6" stroke="currentColor" stroke-width="6"/><circle cx="90" cy="60" r="12" fill="currentColor"/><path d="M68 96C68 84.9543 76.9543 76 88 76H92C103.046 76 112 84.9543 112 96V102H68V96Z" fill="currentColor"/><path d="M160 48C174.359 48 186 59.6406 186 74C186 88.3594 174.359 100 160 100H150L132 114V48H160Z" fill="currentColor"/></svg>',
-            'send' => '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M58 8L6 30L26 36L32 58L58 8Z" fill="currentColor"/><path d="M26 36L58 8" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>',
+            'phone' => '<i class="fa-solid fa-phone" aria-hidden="true"></i>',
+            'waves' => '<i class="fa-solid fa-signal" aria-hidden="true"></i>',
+            'user' => '<i class="fa-solid fa-user-tie" aria-hidden="true"></i>',
+            'mobile' => '<i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>',
+            'attachment' => '<i class="fa-solid fa-paperclip" aria-hidden="true"></i>',
+            'upload' => '<i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>',
+            'info' => '<i class="fa-solid fa-circle-info" aria-hidden="true"></i>',
+            'support' => '<i class="fa-solid fa-headset" aria-hidden="true"></i>',
+            'send' => '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i>',
         );
 
         return $icons[$icon] ?? '';
     }
 }
+
