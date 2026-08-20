@@ -231,7 +231,7 @@ final class FLT_Plugin
                             <?php echo $this->render_input('cargo', 'Cargo', 'text', 'Ex.: Tecnico em Informatica', true, $form_data); ?>
                             <?php echo $this->render_input('matricula', 'Matricula', 'text', 'Digite sua matricula', true, $form_data); ?>
                             <?php echo $this->render_input('cpf', 'CPF', 'text', '000.000.000-00', true, $form_data, 'flt-mask-cpf'); ?>
-                            <div class="flt-field flt-field--span-2">
+                            <div class="flt-field">
                                 <label for="flt_secretaria">Secretaria <span>*</span></label>
                                 <select name="secretaria" id="flt_secretaria" required>
                                     <option value="">Selecione sua secretaria</option>
@@ -242,6 +242,7 @@ final class FLT_Plugin
                                     <?php endforeach; ?>
                                 </select>
                             </div>
+                            <?php echo $this->render_input('setor', 'Setor / Departamento', 'text', 'Ex.: TI, RH, Protocolo...', false, $form_data); ?>
                         </div>
                     </section>
 
@@ -292,7 +293,7 @@ final class FLT_Plugin
                                     <?php echo $this->render_input('novo_cargo', 'Cargo', 'text', 'Cargo do novo responsavel', false, $form_data); ?>
                                     <?php echo $this->render_input('novo_matricula', 'Matricula', 'text', 'Matricula do novo responsavel', false, $form_data); ?>
                                     <?php echo $this->render_input('novo_cpf', 'CPF', 'text', '000.000.000-00', false, $form_data, 'flt-mask-cpf'); ?>
-                                    <div class="flt-field flt-field--span-2">
+                                    <div class="flt-field">
                                         <label for="flt_nova_secretaria">Nova secretaria <span>*</span></label>
                                         <select name="nova_secretaria" id="flt_nova_secretaria">
                                             <option value="">Selecione a secretaria de destino</option>
@@ -303,6 +304,7 @@ final class FLT_Plugin
                                             <?php endforeach; ?>
                                         </select>
                                     </div>
+                                    <?php echo $this->render_input('novo_setor', 'Novo setor / departamento', 'text', 'Setor de destino', false, $form_data); ?>
                                 </div>
                             </div>
 
@@ -802,6 +804,7 @@ final class FLT_Plugin
             'matricula',
             'cpf',
             'secretaria',
+            'setor',
             'numero_linha',
             'tipo_solicitacao',
             'update_details',
@@ -810,6 +813,7 @@ final class FLT_Plugin
             'novo_matricula',
             'novo_cpf',
             'nova_secretaria',
+            'novo_setor',
             'cancel_reason',
         );
 
@@ -861,6 +865,7 @@ final class FLT_Plugin
             'matricula' => '',
             'cpf' => '',
             'secretaria' => '',
+            'setor' => '',
             'numero_linha' => '',
             'tipo_solicitacao' => '',
             'update_details' => '',
@@ -869,6 +874,7 @@ final class FLT_Plugin
             'novo_matricula' => '',
             'novo_cpf' => '',
             'nova_secretaria' => '',
+            'novo_setor' => '',
             'cancel_reason' => '',
         );
 
@@ -948,6 +954,7 @@ final class FLT_Plugin
             'Matricula' => $data['matricula'] ?? '',
             'CPF' => $data['cpf'] ?? '',
             'Secretaria' => $data['secretaria'] ?? '',
+            'Setor / Departamento' => $data['setor'] ?? '',
             'Numero da linha' => $data['numero_linha'] ?? '',
             'Tipo de solicitacao' => $types[$data['tipo_solicitacao']]['label'] ?? '',
         );
@@ -962,6 +969,7 @@ final class FLT_Plugin
             $rows['Nova matricula'] = $data['novo_matricula'] ?? '';
             $rows['Novo CPF'] = $data['novo_cpf'] ?? '';
             $rows['Nova secretaria'] = $data['nova_secretaria'] ?? '';
+            $rows['Novo setor / departamento'] = $data['novo_setor'] ?? '';
         }
 
         if (! empty($data['cancel_reason'])) {
