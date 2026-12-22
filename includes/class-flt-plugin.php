@@ -45,6 +45,9 @@ final class FLT_Plugin
 
         add_action('admin_menu', array($this, 'register_settings_page'));
         add_action('admin_init', array($this, 'register_settings'));
+
+        add_action('admin_post_flt_export', array($this, 'handle_export'));
+        add_action('admin_post_flt_import', array($this, 'handle_import'));
     }
 
     public function activate()
@@ -91,14 +94,14 @@ final class FLT_Plugin
             self::POST_TYPE,
             array(
                 'labels' => array(
-                    'name' => 'Solicitações de Linha',
-                    'singular_name' => 'Solicitação de Linha',
-                    'menu_name' => 'Linhas Telefônicas',
-                    'add_new_item' => 'Nova Solicitação',
-                    'edit_item' => 'Editar Solicitação',
-                    'new_item' => 'Nova Solicitação',
-                    'view_item' => 'Ver Solicitação',
-                    'search_items' => 'Buscar Solicitações',
+                    'name' => 'Solicitacoes de Linha',
+                    'singular_name' => 'Solicitacao de Linha',
+                    'menu_name' => 'Linhas Telefonicas',
+                    'add_new_item' => 'Nova Solicitacao',
+                    'edit_item' => 'Editar Solicitacao',
+                    'new_item' => 'Nova Solicitacao',
+                    'view_item' => 'Ver Solicitacao',
+                    'search_items' => 'Buscar Solicitacoes',
                 ),
                 'public' => false,
                 'show_ui' => true,
@@ -199,8 +202,8 @@ final class FLT_Plugin
                         <?php echo $this->get_icon('phone'); ?>
                     </div>
                     <div class="flt-hero__copy">
-                        <h2>Cadastro / Atualização de Linha Telefônica</h2>
-                        <p>Preencha os dados abaixo para cadastrar ou atualizar sua linha telefônica.</p>
+                        <h2>Cadastro / Atualizacao de Linha Telefonica</h2>
+                        <p>Preencha os dados abaixo para cadastrar ou atualizar sua linha telefonica.</p>
                     </div>
                     <div class="flt-hero__graphic" aria-hidden="true">
                         <?php echo $this->get_icon('waves'); ?>
@@ -228,8 +231,8 @@ final class FLT_Plugin
 
                         <div class="flt-grid flt-grid--three">
                             <?php echo $this->render_input('nome_completo', 'Nome completo', 'text', 'Seu nome completo', true, $form_data); ?>
-                            <?php echo $this->render_input('cargo', 'Cargo', 'text', 'Ex.: Técnico em Informática', true, $form_data); ?>
-                            <?php echo $this->render_input('matricula', 'Matrícula', 'text', 'Digite sua matrícula', true, $form_data); ?>
+                            <?php echo $this->render_input('cargo', 'Cargo', 'text', 'Ex.: Tecnico em Informatica', true, $form_data); ?>
+                            <?php echo $this->render_input('matricula', 'Matricula', 'text', 'Digite sua matricula', true, $form_data); ?>
                             <?php echo $this->render_input('cpf', 'CPF', 'text', '000.000.000-00', true, $form_data, 'flt-mask-cpf'); ?>
                             <div class="flt-field">
                                 <label for="flt_secretaria">Secretaria <span>*</span></label>
@@ -257,13 +260,13 @@ final class FLT_Plugin
 
                         <div class="flt-grid flt-grid--two">
                             <div class="flt-field">
-                                <label for="flt_numero_linha">Número da linha <span>*</span></label>
+                                <label for="flt_numero_linha">Numero da linha <span>*</span></label>
                                 <input class="flt-mask-phone" type="text" id="flt_numero_linha" name="numero_linha" placeholder="(00) 00000-0000" required value="<?php echo esc_attr($form_data['numero_linha']); ?>">
-                                <small>Informe o número da linha com DDD.</small>
+                                <small>Informe o numero da linha com DDD.</small>
                             </div>
 
                             <div class="flt-field">
-                                <label>Tipo de solicitação <span>*</span></label>
+                                <label>Tipo de solicitacao <span>*</span></label>
                                 <div class="flt-radio-list">
                                     <?php foreach ($this->get_request_types() as $type => $config) : ?>
                                         <label class="flt-radio-card flt-radio-card--<?php echo esc_attr($type); ?>">
@@ -282,16 +285,16 @@ final class FLT_Plugin
                         <div class="flt-dynamic-fields">
                             <div class="flt-dynamic flt-dynamic--atualizar" hidden>
                                 <div class="flt-field">
-                                    <label for="flt_update_details">Informações a serem atualizadas <span>*</span></label>
+                                    <label for="flt_update_details">Informacoes a serem atualizadas <span>*</span></label>
                                     <textarea id="flt_update_details" name="update_details" rows="4" placeholder="Descreva o que precisa ser atualizado"><?php echo esc_textarea($form_data['update_details']); ?></textarea>
                                 </div>
                             </div>
 
                             <div class="flt-dynamic flt-dynamic--transferir" hidden>
                                 <div class="flt-grid flt-grid--three">
-                                    <?php echo $this->render_input('novo_nome', 'Novo responsável', 'text', 'Nome completo do novo responsável', false, $form_data); ?>
-                                    <?php echo $this->render_input('novo_cargo', 'Cargo', 'text', 'Cargo do novo responsável', false, $form_data); ?>
-                                    <?php echo $this->render_input('novo_matricula', 'Matrícula', 'text', 'Matrícula do novo responsável', false, $form_data); ?>
+                                    <?php echo $this->render_input('novo_nome', 'Novo responsavel', 'text', 'Nome completo do novo responsavel', false, $form_data); ?>
+                                    <?php echo $this->render_input('novo_cargo', 'Cargo', 'text', 'Cargo do novo responsavel', false, $form_data); ?>
+                                    <?php echo $this->render_input('novo_matricula', 'Matricula', 'text', 'Matricula do novo responsavel', false, $form_data); ?>
                                     <?php echo $this->render_input('novo_cpf', 'CPF', 'text', '000.000.000-00', false, $form_data, 'flt-mask-cpf'); ?>
                                     <div class="flt-field">
                                         <label for="flt_nova_secretaria">Nova secretaria <span>*</span></label>
@@ -321,13 +324,13 @@ final class FLT_Plugin
                         <div class="flt-section__heading">
                             <span class="flt-section__icon"><?php echo $this->get_icon('attachment'); ?></span>
                             <div class="flt-section__title">
-                                <h3>3. Documento Comprobatório</h3>
+                                <h3>3. Documento Comprobatorio</h3>
                                 <span></span>
                             </div>
                         </div>
 
                         <div class="flt-field flt-field--center">
-                            <label for="flt_documento">Anexe a cópia de um documento <span>*</span></label>
+                            <label for="flt_documento">Anexe a copia de um documento <span>*</span></label>
                             <label class="flt-upload" for="flt_documento">
                                 <input type="file" id="flt_documento" name="documento" accept=".pdf,.jpg,.jpeg,.png" required>
                                 <div class="flt-upload__inner">
@@ -335,12 +338,12 @@ final class FLT_Plugin
                                     <div class="flt-upload__copy">
                                         <strong>Clique para anexar ou arraste o arquivo aqui</strong>
                                         <span>Formatos aceitos: PDF, JPG, JPEG, PNG</span>
-                                        <span>Tamanho máximo: 10MB</span>
+                                        <span>Tamanho maximo: 10MB</span>
                                     </div>
                                 </div>
                                 <div class="flt-upload__file" hidden></div>
                             </label>
-                            <small>Exemplos de documentos aceitos: documento de identificação, comprovante de residência ou termo de autorização.</small>
+                            <small>Exemplos de documentos aceitos: documento de identificacao, comprovante de residencia ou termo de autorizacao.</small>
                         </div>
                     </section>
 
@@ -348,12 +351,12 @@ final class FLT_Plugin
                         <div class="flt-note__copy">
                             <div class="flt-note__title">
                                 <span><?php echo $this->get_icon('info'); ?></span>
-                                <strong>Observações importantes</strong>
+                                <strong>Observacoes importantes</strong>
                             </div>
                             <ul>
-                                <li>As informações preenchidas serão analisadas pelo setor responsável.</li>
-                                <li>O acompanhamento da solicitação pode ser feito na área "Minhas Solicitações".</li>
-                                <li>Em caso de dúvidas, entre em contato com o suporte da sua secretaria.</li>
+                                <li>As informacoes preenchidas serao analisadas pelo setor responsavel.</li>
+                                <li>O acompanhamento da solicitacao pode ser feito na area "Minhas Solicitacoes".</li>
+                                <li>Em caso de duvidas, entre em contato com o suporte da sua secretaria.</li>
                             </ul>
                         </div>
                         <div class="flt-note__graphic" aria-hidden="true">
@@ -364,7 +367,7 @@ final class FLT_Plugin
                     <div class="flt-actions">
                         <button type="reset" class="flt-button flt-button--ghost">Cancelar</button>
                         <button type="submit" class="flt-button flt-button--primary">
-                            Enviar solicitação
+                            Enviar solicitacao
                             <span><?php echo $this->get_icon('send'); ?></span>
                         </button>
                     </div>
@@ -652,6 +655,15 @@ final class FLT_Plugin
             'flt-settings',
             array($this, 'render_settings_page')
         );
+
+        add_submenu_page(
+            'edit.php?post_type=' . self::POST_TYPE,
+            'Exportar / Importar',
+            'Exportar / Importar',
+            'manage_options',
+            'flt-export-import',
+            array($this, 'render_export_import_page')
+        );
     }
 
     public function register_settings()
@@ -709,6 +721,627 @@ final class FLT_Plugin
             <p>Use o shortcode <code>[formulario_linha_telefonica]</code> em qualquer pagina para exibir o formulario.</p>
         </div>
         <?php
+    }
+
+    public function render_export_import_page()
+    {
+        if (! current_user_can('manage_options')) {
+            return;
+        }
+
+        $notice = $this->get_admin_transfer_notice();
+        $zip_available = class_exists('ZipArchive');
+        ?>
+        <div class="wrap">
+            <h1>Exportar / Importar dados</h1>
+            <p>Exporte ou importe as solicitacoes de linha telefonica, as secretarias e os documentos anexos em um arquivo <code>.zip</code>.</p>
+
+            <?php if ($notice) : ?>
+                <div class="notice notice-<?php echo esc_attr($notice['type']); ?> is-dismissible">
+                    <p><?php echo esc_html($notice['message']); ?></p>
+                </div>
+            <?php endif; ?>
+
+            <?php if (! $zip_available) : ?>
+                <div class="notice notice-error">
+                    <p>A extensao PHP <code>ZipArchive</code> nao esta disponivel neste servidor. Ela e necessaria para gerar e ler arquivos <code>.zip</code>.</p>
+                </div>
+            <?php endif; ?>
+
+            <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start; margin-top:20px;">
+                <div class="card" style="max-width:520px; padding:8px 20px 20px;">
+                    <h2>Exportar</h2>
+                    <p>Gera um arquivo <code>.zip</code> com todas as solicitacoes, as configuracoes de secretarias e os anexos.</p>
+                    <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                        <?php wp_nonce_field('flt_export', 'flt_export_nonce'); ?>
+                        <input type="hidden" name="action" value="flt_export">
+                        <?php submit_button('Exportar dados (.zip)', 'primary', 'submit', false, $zip_available ? array() : array('disabled' => 'disabled')); ?>
+                    </form>
+                </div>
+
+                <div class="card" style="max-width:520px; padding:8px 20px 20px;">
+                    <h2>Importar</h2>
+                    <p>Importa um arquivo <code>.zip</code> exportado por este plugin. Solicitacoes com protocolo ja existente serao ignoradas.</p>
+                    <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" enctype="multipart/form-data">
+                        <?php wp_nonce_field('flt_import', 'flt_import_nonce'); ?>
+                        <input type="hidden" name="action" value="flt_import">
+                        <p>
+                            <label for="flt_import_file"><strong>Arquivo .zip</strong></label><br>
+                            <input type="file" id="flt_import_file" name="flt_import_file" accept=".zip,application/zip" <?php echo $zip_available ? '' : 'disabled'; ?> required>
+                        </p>
+                        <p>
+                            <label><input type="checkbox" name="flt_import_secretarias" value="1" checked> Importar secretarias</label><br>
+                            <label><input type="checkbox" name="flt_import_requests" value="1" checked> Importar solicitacoes e anexos</label>
+                        </p>
+                        <?php submit_button('Importar dados', 'secondary', 'submit', false, $zip_available ? array() : array('disabled' => 'disabled')); ?>
+                    </form>
+                </div>
+            </div>
+
+            <p style="margin-top:24px; color:#646970;">Dica: o arquivo exportado inclui o manifest <code>manifest.json</code> e a pasta <code>anexos/</code> com os documentos.</p>
+        </div>
+        <?php
+    }
+
+    private function get_admin_transfer_notice()
+    {
+        if (empty($_GET['flt_transfer_notice']) || empty($_GET['flt_transfer_type'])) {
+            return null;
+        }
+
+        $type = sanitize_key(wp_unslash($_GET['flt_transfer_type']));
+        $allowed = array('success', 'error', 'warning', 'info');
+        if (! in_array($type, $allowed, true)) {
+            $type = 'info';
+        }
+
+        return array(
+            'message' => sanitize_text_field(wp_unslash($_GET['flt_transfer_notice'])),
+            'type' => $type,
+        );
+    }
+
+    private function redirect_transfer_notice($type, $message)
+    {
+        $url = add_query_arg(
+            array(
+                'post_type' => self::POST_TYPE,
+                'page' => 'flt-export-import',
+                'flt_transfer_type' => $type,
+                'flt_transfer_notice' => $message,
+            ),
+            admin_url('edit.php')
+        );
+
+        wp_safe_redirect($url);
+        exit;
+    }
+
+    public function handle_export()
+    {
+        if (! current_user_can('manage_options')) {
+            wp_die('Permissao negada.');
+        }
+
+        check_admin_referer('flt_export', 'flt_export_nonce');
+
+        if (! class_exists('ZipArchive')) {
+            $this->redirect_transfer_notice('error', 'A extensao ZipArchive nao esta disponivel no servidor.');
+        }
+
+        $manifest = $this->build_export_manifest();
+        $zip_path = wp_tempnam('flt-export.zip');
+        $zip = new ZipArchive();
+        $opened = $zip->open($zip_path, ZipArchive::OVERWRITE);
+
+        if (true !== $opened) {
+            @unlink($zip_path);
+            $this->redirect_transfer_notice('error', 'Nao foi possivel criar o arquivo ZIP.');
+        }
+
+        $added = array();
+        foreach ($manifest['solicitacoes'] as $item) {
+            if (empty($item['anexo_arquivo']) || empty($item['anexo_caminho'])) {
+                continue;
+            }
+
+            $source = $item['anexo_caminho'];
+            $target = 'anexos/' . $item['anexo_arquivo'];
+            if (isset($added[$target]) || ! file_exists($source) || ! is_readable($source)) {
+                continue;
+            }
+
+            $zip->addFile($source, $target);
+            $added[$target] = true;
+        }
+
+        // Remove caminhos absolutos do manifesto antes de gravar no ZIP.
+        $manifest_to_save = $manifest;
+        foreach ($manifest_to_save['solicitacoes'] as $index => $item) {
+            unset($manifest_to_save['solicitacoes'][$index]['anexo_caminho']);
+        }
+
+        $json = wp_json_encode($manifest_to_save, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        if (false === $json) {
+            $zip->close();
+            @unlink($zip_path);
+            $this->redirect_transfer_notice('error', 'Nao foi possivel gerar o manifesto de exportacao.');
+        }
+
+        $zip->addFromString('manifest.json', $json);
+        $zip->close();
+
+        $filename = 'flt-export-' . gmdate('Ymd-His') . '.zip';
+        if (function_exists('ob_get_level')) {
+            while (ob_get_level() > 0) {
+                ob_end_clean();
+            }
+        }
+
+        nocache_headers();
+        header('Content-Type: application/zip');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Content-Length: ' . (string) filesize($zip_path));
+        readfile($zip_path);
+        @unlink($zip_path);
+        exit;
+    }
+
+    private function build_export_manifest()
+    {
+        $statuses = array();
+        foreach (array_keys($this->get_status_labels()) as $status) {
+            $statuses[] = 'flt_' . $status;
+        }
+
+        $posts = get_posts(
+            array(
+                'post_type' => self::POST_TYPE,
+                'post_status' => $statuses,
+                'posts_per_page' => -1,
+                'orderby' => 'ID',
+                'order' => 'ASC',
+            )
+        );
+
+        $solicitacoes = array();
+
+        foreach ($posts as $post) {
+            $attachment_id = (int) get_post_meta($post->ID, '_flt_attachment_id', true);
+            $attachment_file = '';
+            $attachment_path = '';
+            $attachment_name = '';
+            $attachment_mime = '';
+
+            if ($attachment_id > 0) {
+                $attachment_path = (string) get_attached_file($attachment_id);
+                $attachment_name = basename($attachment_path);
+                if ($attachment_name !== '' && $attachment_name !== '.' && $attachment_name !== '..') {
+                    $attachment_file = $post->ID . '-' . sanitize_file_name($attachment_name);
+                }
+                $attachment_mime = (string) get_post_mime_type($attachment_id);
+            }
+
+            $data = get_post_meta($post->ID, '_flt_data', true);
+            if (! is_array($data)) {
+                $data = array();
+            }
+
+            $solicitacoes[] = array(
+                'post_title' => (string) $post->post_title,
+                'post_status' => (string) $post->post_status,
+                'post_date' => (string) $post->post_date,
+                'post_date_gmt' => (string) $post->post_date_gmt,
+                'protocol' => (string) get_post_meta($post->ID, '_flt_protocol', true),
+                'status' => (string) get_post_meta($post->ID, '_flt_status', true),
+                'data' => $data,
+                'admin_notes' => (string) get_post_meta($post->ID, '_flt_admin_notes', true),
+                'created_by' => (int) get_post_meta($post->ID, '_flt_created_by', true),
+                'anexo_arquivo' => $attachment_file,
+                'anexo_caminho' => $attachment_path,
+                'anexo_mime' => $attachment_mime,
+            );
+        }
+
+        return array(
+            'plugin' => 'formulario-linha-telefonica',
+            'format' => 1,
+            'exported_at' => gmdate('c'),
+            'site_url' => home_url('/'),
+            'secretarias' => array_values($this->get_secretarias()),
+            'solicitacoes' => $solicitacoes,
+        );
+    }
+
+    public function handle_import()
+    {
+        if (! current_user_can('manage_options')) {
+            wp_die('Permissao negada.');
+        }
+
+        check_admin_referer('flt_import', 'flt_import_nonce');
+
+        if (! class_exists('ZipArchive')) {
+            $this->redirect_transfer_notice('error', 'A extensao ZipArchive nao esta disponivel no servidor.');
+        }
+
+        if (empty($_FILES['flt_import_file']) || empty($_FILES['flt_import_file']['name'])) {
+            $this->redirect_transfer_notice('error', 'Selecione um arquivo .zip para importar.');
+        }
+
+        $file = $_FILES['flt_import_file'];
+        if (! empty($file['error'])) {
+            $this->redirect_transfer_notice('error', 'Falha no upload do arquivo (codigo ' . (int) $file['error'] . ').');
+        }
+
+        $checked = wp_check_filetype_and_ext($file['tmp_name'], $file['name']);
+        $ext = isset($checked['ext']) ? strtolower((string) $checked['ext']) : '';
+        $type = isset($checked['type']) ? (string) $checked['type'] : '';
+        $name_ext = strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION));
+        $allowed_types = array('application/zip', 'application/x-zip-compressed', 'multipart/x-zip');
+        if ($name_ext !== 'zip' && $ext !== 'zip' && ! in_array($type, $allowed_types, true)) {
+            $this->redirect_transfer_notice('error', 'O arquivo deve ser um .zip valido.');
+        }
+
+        $temp_dir = trailingslashit(get_temp_dir()) . 'flt-import-' . wp_generate_password(12, false, false);
+        if (! wp_mkdir_p($temp_dir)) {
+            $this->redirect_transfer_notice('error', 'Nao foi possivel criar o diretorio temporario de importacao.');
+        }
+
+        $zip = new ZipArchive();
+        $opened = $zip->open($file['tmp_name']);
+        if (true !== $opened) {
+            $this->cleanup_temp_dir($temp_dir);
+            $this->redirect_transfer_notice('error', 'Nao foi possivel abrir o arquivo ZIP.');
+        }
+
+        $extract_error = $this->safe_extract_zip($zip, $temp_dir);
+        $zip->close();
+
+        if (is_wp_error($extract_error)) {
+            $this->cleanup_temp_dir($temp_dir);
+            $this->redirect_transfer_notice('error', $extract_error->get_error_message());
+        }
+
+        $manifest_path = $this->locate_manifest($temp_dir);
+        if ($manifest_path === '') {
+            $this->cleanup_temp_dir($temp_dir);
+            $this->redirect_transfer_notice('error', 'Arquivo manifest.json nao encontrado no ZIP.');
+        }
+
+        $raw = file_get_contents($manifest_path);
+        if (false === $raw) {
+            $this->cleanup_temp_dir($temp_dir);
+            $this->redirect_transfer_notice('error', 'Nao foi possivel ler o manifest.json do ZIP.');
+        }
+
+        $manifest = json_decode((string) $raw, true);
+        if (! is_array($manifest) || empty($manifest['plugin']) || $manifest['plugin'] !== 'formulario-linha-telefonica') {
+            $this->cleanup_temp_dir($temp_dir);
+            $this->redirect_transfer_notice('error', 'O manifest.json e invalido ou nao pertence a este plugin.');
+        }
+
+        $base_dir = dirname($manifest_path);
+
+        $import_secretarias = ! empty($_POST['flt_import_secretarias']);
+        $import_requests = ! empty($_POST['flt_import_requests']);
+
+        $secretarias_imported = 0;
+        $imported = 0;
+        $skipped = 0;
+        $attachments = 0;
+        $errors = 0;
+
+        if ($import_secretarias && isset($manifest['secretarias']) && is_array($manifest['secretarias'])) {
+            $clean = $this->sanitize_secretarias_option($manifest['secretarias']);
+            if (! empty($clean)) {
+                update_option(self::OPTION_SECRETARIAS, $clean);
+                $secretarias_imported = count($clean);
+            }
+        }
+
+        if ($import_requests && ! empty($manifest['solicitacoes']) && is_array($manifest['solicitacoes'])) {
+            foreach ($manifest['solicitacoes'] as $item) {
+                if (! is_array($item)) {
+                    continue;
+                }
+
+                $protocol = isset($item['protocol']) ? sanitize_text_field((string) $item['protocol']) : '';
+                if ($protocol !== '' && $this->protocol_exists($protocol)) {
+                    $skipped++;
+                    continue;
+                }
+
+                $result = $this->import_single_request($item, $base_dir);
+                if (is_wp_error($result)) {
+                    $errors++;
+                    continue;
+                }
+
+                $imported++;
+                if (! empty($result['attachment_imported'])) {
+                    $attachments++;
+                }
+            }
+        }
+
+        $this->cleanup_temp_dir($temp_dir);
+
+        $message = sprintf(
+            'Importacao concluida. Solicitacoes importadas: %d. Ignoradas (protocolo ja existente): %d. Anexos importados: %d. Secretarias importadas: %d. Erros: %d.',
+            $imported,
+            $skipped,
+            $attachments,
+            $secretarias_imported,
+            $errors
+        );
+
+        $this->redirect_transfer_notice($errors > 0 ? 'warning' : 'success', $message);
+    }
+
+    private function safe_extract_zip(ZipArchive $zip, $dest_dir)
+    {
+        $dest_real = realpath($dest_dir);
+        if ($dest_real === false) {
+            return new WP_Error('flt_extract_dest', 'Diretorio temporario invalido.');
+        }
+
+        $dest_real = trailingslashit($dest_real);
+
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $name = $zip->getNameIndex($i);
+            if ($name === false) {
+                continue;
+            }
+
+            $normalized = str_replace('\\', '/', $name);
+            if ($normalized === '' || strpos($normalized, '../') !== false || strpos($normalized, '..\\') !== false) {
+                if (substr($normalized, -1) === '/') {
+                    continue;
+                }
+                return new WP_Error('flt_zip_slip', 'O arquivo ZIP contem caminhos invalidos.');
+            }
+
+            if (preg_match('#^([a-zA-Z]:)?/#', $normalized) || strpos($normalized, ':') !== false) {
+                return new WP_Error('flt_zip_path', 'O arquivo ZIP contem caminhos absolutos invalidos.');
+            }
+
+            $target = $dest_real . ltrim($normalized, '/');
+            $target_dir = substr($normalized, -1) === '/' ? $target : dirname($target);
+            if (! wp_mkdir_p($target_dir)) {
+                return new WP_Error('flt_zip_dir', 'Nao foi possivel preparar a extracao do ZIP.');
+            }
+
+            $resolved_dir = realpath($target_dir);
+            if ($resolved_dir === false || strpos(trailingslashit($resolved_dir), $dest_real) !== 0) {
+                return new WP_Error('flt_zip_slip', 'O arquivo ZIP contem caminhos invalidos.');
+            }
+
+            if (substr($normalized, -1) === '/') {
+                continue;
+            }
+
+            $stream = $zip->getStream($name);
+            if (! $stream) {
+                return new WP_Error('flt_zip_read', 'Nao foi possivel ler um arquivo dentro do ZIP.');
+            }
+
+            $out = @fopen($target, 'wb');
+            if (! $out) {
+                fclose($stream);
+                return new WP_Error('flt_zip_write', 'Nao foi possivel extrair um arquivo do ZIP.');
+            }
+
+            stream_copy_to_stream($stream, $out);
+            fclose($out);
+            fclose($stream);
+        }
+
+        return true;
+    }
+
+    private function locate_manifest($temp_dir)
+    {
+        $direct = trailingslashit($temp_dir) . 'manifest.json';
+        if (file_exists($direct)) {
+            return $direct;
+        }
+
+        $entries = glob(trailingslashit($temp_dir) . '*', GLOB_NOSORT);
+        if (! is_array($entries)) {
+            return '';
+        }
+
+        foreach ($entries as $entry) {
+            if (is_dir($entry)) {
+                $candidate = trailingslashit($entry) . 'manifest.json';
+                if (file_exists($candidate)) {
+                    return $candidate;
+                }
+            }
+        }
+
+        return '';
+    }
+
+    private function protocol_exists($protocol)
+    {
+        $existing = get_posts(
+            array(
+                'post_type' => self::POST_TYPE,
+                'post_status' => 'any',
+                'posts_per_page' => 1,
+                'fields' => 'ids',
+                'meta_key' => '_flt_protocol',
+                'meta_value' => $protocol,
+            )
+        );
+
+        return ! empty($existing);
+    }
+
+    private function import_single_request($item, $temp_dir)
+    {
+        $post_status = isset($item['post_status']) ? sanitize_key((string) $item['post_status']) : 'flt_pendente';
+        $allowed_statuses = array_keys($this->get_status_labels());
+        $allowed_statuses = array_map(function ($s) { return 'flt_' . $s; }, $allowed_statuses);
+        if (! in_array($post_status, $allowed_statuses, true)) {
+            $post_status = 'flt_pendente';
+        }
+
+        $post_title = isset($item['post_title']) ? sanitize_text_field((string) $item['post_title']) : 'Solicitacao importada';
+        $post_date = isset($item['post_date']) ? sanitize_text_field((string) $item['post_date']) : current_time('mysql');
+        $post_date_gmt = isset($item['post_date_gmt']) ? sanitize_text_field((string) $item['post_date_gmt']) : get_gmt_from_date($post_date);
+
+        $post_id = wp_insert_post(
+            array(
+                'post_type' => self::POST_TYPE,
+                'post_status' => $post_status,
+                'post_title' => $post_title !== '' ? $post_title : 'Solicitacao importada',
+                'post_date' => $post_date,
+                'post_date_gmt' => $post_date_gmt,
+            ),
+            true
+        );
+
+        if (is_wp_error($post_id)) {
+            return $post_id;
+        }
+
+        $protocol = isset($item['protocol']) ? sanitize_text_field((string) $item['protocol']) : $this->generate_protocol($post_id);
+        $status = isset($item['status']) ? sanitize_key((string) $item['status']) : 'pendente';
+        if (! isset($this->get_status_labels()[$status])) {
+            $status = 'pendente';
+        }
+
+        $data = isset($item['data']) && is_array($item['data']) ? $this->sanitize_imported_data($item['data']) : array();
+        $admin_notes = isset($item['admin_notes']) ? sanitize_textarea_field((string) $item['admin_notes']) : '';
+        $created_by = isset($item['created_by']) ? (int) $item['created_by'] : 0;
+
+        update_post_meta($post_id, '_flt_protocol', $protocol);
+        update_post_meta($post_id, '_flt_data', $data);
+        update_post_meta($post_id, '_flt_status', $status);
+        update_post_meta($post_id, '_flt_created_by', $created_by);
+        update_post_meta($post_id, '_flt_admin_notes', $admin_notes);
+
+        $attachment_imported = false;
+        $anexo_arquivo = isset($item['anexo_arquivo']) ? basename((string) $item['anexo_arquivo']) : '';
+        if ($anexo_arquivo !== '') {
+            $source = trailingslashit($temp_dir) . 'anexos/' . $anexo_arquivo;
+            if (file_exists($source) && is_readable($source)) {
+                $attachment_id = $this->import_attachment_file($source, $post_id, $anexo_arquivo);
+                if (! is_wp_error($attachment_id) && $attachment_id > 0) {
+                    update_post_meta($post_id, '_flt_attachment_id', (int) $attachment_id);
+                    $attachment_imported = true;
+                }
+            }
+        }
+
+        return array(
+            'post_id' => $post_id,
+            'attachment_imported' => $attachment_imported,
+        );
+    }
+
+    private function sanitize_imported_data($data)
+    {
+        $allowed = array(
+            'nome_completo',
+            'cargo',
+            'matricula',
+            'cpf',
+            'secretaria',
+            'setor',
+            'numero_linha',
+            'tipo_solicitacao',
+            'update_details',
+            'novo_nome',
+            'novo_cargo',
+            'novo_matricula',
+            'novo_cpf',
+            'nova_secretaria',
+            'novo_setor',
+            'cancel_reason',
+        );
+
+        $clean = array();
+        foreach ($allowed as $field) {
+            $value = isset($data[$field]) ? (string) $data[$field] : '';
+            $clean[$field] = in_array($field, array('update_details', 'cancel_reason'), true)
+                ? sanitize_textarea_field($value)
+                : sanitize_text_field($value);
+        }
+
+        return $clean;
+    }
+
+    private function import_attachment_file($source, $post_id, $filename)
+    {
+        $file_type = wp_check_filetype_and_ext($source, $filename);
+        $allowed = array('pdf', 'jpg', 'jpeg', 'png');
+        if (empty($file_type['ext']) || ! in_array($file_type['ext'], $allowed, true)) {
+            return new WP_Error('flt_import_file_type', 'Tipo de anexo invalido.');
+        }
+
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+        require_once ABSPATH . 'wp-admin/includes/media.php';
+        require_once ABSPATH . 'wp-admin/includes/image.php';
+
+        // media_handle_sideload() espera um array no formato de $_FILES.
+        $tmp = wp_tempnam($filename);
+        if (! $tmp) {
+            return new WP_Error('flt_import_tmp', 'Nao foi possivel preparar o anexo.');
+        }
+
+        copy($source, $tmp);
+
+        $file_array = array(
+            'name' => sanitize_file_name($filename),
+            'tmp_name' => $tmp,
+            'error' => 0,
+            'size' => filesize($tmp),
+        );
+
+        add_filter('upload_dir', array($this, 'filter_upload_dir'));
+        $attachment_id = media_handle_sideload($file_array, $post_id);
+        remove_filter('upload_dir', array($this, 'filter_upload_dir'));
+
+        if (is_wp_error($attachment_id)) {
+            @unlink($tmp);
+            return $attachment_id;
+        }
+
+        update_post_meta($attachment_id, '_flt_private_upload', 1);
+
+        return (int) $attachment_id;
+    }
+
+    private function cleanup_temp_dir($dir)
+    {
+        if (! is_string($dir) || $dir === '' || ! file_exists($dir)) {
+            return;
+        }
+
+        $items = @scandir($dir);
+        if (! is_array($items)) {
+            return;
+        }
+
+        foreach ($items as $item) {
+            if ($item === '.' || $item === '..') {
+                continue;
+            }
+
+            $path = $dir . DIRECTORY_SEPARATOR . $item;
+            if (is_dir($path)) {
+                $this->cleanup_temp_dir($path);
+                @rmdir($path);
+            } else {
+                @unlink($path);
+            }
+        }
+
+        @rmdir($dir);
     }
 
     private function validate_submission($data)

@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Formulário Linha Telefônica
+ * Plugin Name: Formulario Linha Telefonica
  * Plugin URI: https://example.com/
- * Description: Formulário administrativo para cadastro, atualização, transferência e cancelamento de linhas telefônicas institucionais.
+ * Description: Formulario administrativo para cadastro, atualizacao, transferencia e cancelamento de linhas telefonicas institucionais.
  * Version: 1.0.0
  * Author: Codex
  * Text Domain: formulario-linha-telefonica

@@ -54,6 +54,10 @@ Oferece uma interface pública moderna e intuitiva via **shortcode**, com valida
   - Campo dedicado para anotações e observações internas da administração.
 - **Gerenciamento de Secretarias:**
   - Tela de configurações (`Linhas Telefônicas > Configurações`) para cadastrar, editar e remover secretarias/órgãos dinamicamente (uma por linha).
+- **Exportação / Importação de Dados (.zip):**
+  - Tela dedicada (`Linhas Telefônicas > Exportar / Importar`) para exportar e importar dados do plugin.
+  - O arquivo `.zip` inclui um `manifest.json` (solicitações + secretarias) e a pasta `anexos/` com os documentos comprobatórios.
+  - Na importação, solicitações com protocolo já existente são ignoradas para evitar duplicação.
 
 ---
 
@@ -100,6 +104,16 @@ Para exibir o formulário aos usuários ou servidores, adicione o shortcode em q
    ```
 4. Clique em **Salvar configurações**.
 
+
+### 3. Exportando / Importando Dados (.zip)
+1. Acesse **Linhas Telefônicas > Exportar / Importar**.
+2. Para **exportar**, clique em **Exportar dados (.zip)**. O plugin irá gerar um arquivo contendo:
+   - `manifest.json` com as solicitações e as secretarias;
+   - `anexos/` com os documentos enviados nos formulários.
+3. Para **importar**, selecione um arquivo `.zip` exportado pelo plugin, escolha o que deseja importar (secretarias e/ou solicitações + anexos) e clique em **Importar dados**.
+4. Durante a importação, registros com protocolo já existente são ignorados para evitar duplicidade.
+
+> **Requisito:** a extensão PHP `ZipArchive` deve estar habilitada no servidor.
 ---
 
 ## 🔒 Segurança e Boas Práticas
@@ -112,6 +126,7 @@ Para exibir o formulário aos usuários ou servidores, adicione o shortcode em q
   - Restrição de tamanho máximo de arquivo (10 MB).
 - **Validação Estrita de CPF:** Algoritmo que valida quantidade de dígitos e cálculos matemáticos dos dígitos verificadores (D1 e D2).
 - **Proteção contra Acesso Direto:** Todos os arquivos PHP possuem bloqueio `defined('ABSPATH') || exit;`.
+- **Exportação/Importação Segura:** handlers protegidos por `current_user_can('manage_options')` + nonce, validação do arquivo `.zip` e extração com proteção contra *zip-slip* (caminhos inválidos/absolutos).
 
 ---
 
